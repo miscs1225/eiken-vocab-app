@@ -3,81 +3,426 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#111827">
-<meta name="description" content="英検語彙をレベル別・語源別に学ぶオフライン対応単語学習アプリ">
+<meta name="theme-color" content="#080d22">
+<meta name="description" content="英検語彙をレベル別・語源別に学ぶ英語学習アプリ">
 <link rel="manifest" href="manifest.webmanifest">
-<title>Eiken Vocab</title>
+<title>Eiken Vocab Master</title>
 <style>
-:root{--bg:#f5f6fa;--panel:#fff;--soft:#edf0f7;--text:#202438;--muted:#70778b;--line:#e1e5ef;--accent:#7058d8;--accent2:#e9e4ff;--good:#16865d;--bad:#c34c55;--shadow:0 5px 22px #1720440d}
-[data-theme="dark"]{--bg:#101522;--panel:#192235;--soft:#222e44;--text:#eef1fb;--muted:#a6b0c5;--line:#303d55;--accent:#a895ff;--accent2:#302957;--good:#55c99a;--bad:#ff8289;--shadow:none}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif;line-height:1.55}
-button{font:inherit;cursor:pointer;border:0} .app{max-width:720px;margin:auto;min-height:100dvh;padding:env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom))}
-header{display:flex;align-items:center;justify-content:space-between;padding:18px 2px 14px}.brand{font-weight:800;letter-spacing:.02em;font-size:19px}.iconbtn{background:var(--soft);color:var(--text);border-radius:12px;padding:9px 12px}
-h1{font-size:25px;line-height:1.3;margin:8px 0 5px}h2{font-size:19px;margin:0 0 12px}h3{font-size:16px;margin:0 0 8px}.muted{color:var(--muted);font-size:13px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow);margin:12px 0}.primary{background:var(--accent);color:white;border-radius:14px;padding:14px 16px;font-weight:700}.secondary{background:var(--soft);color:var(--text);border-radius:13px;padding:12px 14px;font-weight:650}.row{display:flex;gap:10px;align-items:center}.between{justify-content:space-between}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tile{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:13px 5px;text-align:center;color:var(--text);font-weight:700}.tile small{display:block;color:var(--muted);font-size:11px;font-weight:500;margin-top:3px}.biglearn{width:100%;padding:23px 18px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:18px;color:var(--text);box-shadow:var(--shadow)}.biglearn strong{font-size:22px}.biglearn small{display:block;color:var(--muted);margin-top:3px}
-.list{display:grid;gap:9px}.listitem{display:flex;justify-content:space-between;align-items:center;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--text);width:100%}.listitem b{display:block}.tag{font-size:11px;color:var(--muted);background:var(--soft);padding:4px 8px;border-radius:99px}
-.back{color:var(--accent);background:none;padding:8px 0;font-weight:700}.hidden{display:none!important}.progress{height:6px;background:var(--soft);border-radius:9px;overflow:hidden;margin:12px 0}.progress>i{display:block;height:100%;background:var(--accent)}
-.word{font-size:36px;font-weight:800;letter-spacing:-.03em;text-align:center;margin:24px 0 5px}.ipa{text-align:center;color:var(--muted);font-size:16px}.sound{display:inline-flex;align-items:center;gap:6px;color:var(--accent);background:var(--accent2);padding:8px 13px;border-radius:99px;margin:10px auto 18px}.counts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:18px}.count{background:var(--soft);border-radius:12px;padding:11px}.count span{display:block;color:var(--muted);font-size:12px}.count b{font-size:17px}.answer h3{margin-top:17px}.answer ul{margin:6px 0 0;padding-left:21px}.answer li{margin:4px 0}.answerbox{border-top:1px solid var(--line);margin-top:16px;padding-top:4px}.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.choice button{padding:14px;border-radius:13px;font-weight:750}.weak{background:#fae7e9;color:#a72e39}.known{background:#def5e9;color:#126b49}[data-theme=dark] .weak{background:#48252d;color:#ff9da4}[data-theme=dark] .known{background:#173d34;color:#77dfb5}
-input,select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;width:100%;font:inherit} .stat{display:flex;gap:8px}.stat div{flex:1;background:var(--soft);padding:12px;border-radius:12px;text-align:center}.stat b{display:block;font-size:21px}.note{background:var(--accent2);border-radius:12px;padding:12px;color:var(--text);font-size:13px}.footer{color:var(--muted);font-size:11px;text-align:center;margin:28px 0 10px}
+:root{
+ --bg:#070c20;--bg2:#0c1533;--panel:#151f42;--panel2:#1b2851;--panel3:#101a38;
+ --text:#f5f6ff;--muted:#aab4d3;--line:#26345f;--purple:#9a65ff;--blue:#36b9ff;
+ --pink:#ef5c9c;--green:#35d5a0;--gold:#ffca66;--shadow:0 12px 30px #0005;
+ --safe-top:env(safe-area-inset-top);--safe-bottom:env(safe-area-inset-bottom)
+}
+[data-theme="light"]{
+ --bg:#f1f3fc;--bg2:#e8edff;--panel:#fff;--panel2:#f4f5ff;--panel3:#e9edfb;
+ --text:#202747;--muted:#687391;--line:#dce2f3;--purple:#7652d9;--blue:#168ccf;
+ --pink:#d9427f;--green:#159c75;--gold:#b47b20;--shadow:0 10px 26px #25345d12
+}
+*{box-sizing:border-box}
+html{min-height:100%;background:var(--bg)}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#293b7c 0%,var(--bg) 48%);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Noto Sans JP",sans-serif;line-height:1.6}
+[data-theme="light"] body{background:linear-gradient(180deg,#eaf0ff,var(--bg) 380px)}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.app{max-width:560px;min-height:100dvh;margin:0 auto;padding:calc(12px + var(--safe-top)) 16px calc(22px + var(--safe-bottom));position:relative;overflow:hidden}
+.app:before{content:"";position:fixed;pointer-events:none;z-index:-1;inset:auto 0 0;height:210px;background:linear-gradient(180deg,transparent,#111f4c88)}
+.topbar{height:48px;display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.brand-mini{font-size:15px;letter-spacing:.04em;font-weight:800;color:var(--muted)}
+.icon-button{width:42px;height:42px;border-radius:14px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;font-size:21px}
+.back-button{display:inline-flex;align-items:center;gap:6px;padding:9px 4px;background:none;color:var(--muted);font-weight:700}
+h1{font-size:24px;line-height:1.35;margin:8px 0 15px;letter-spacing:.01em}
+h2{font-size:18px;line-height:1.4;margin:0 0 8px}
+h3{font-size:15px;line-height:1.4;margin:16px 0 7px;color:var(--text)}
+p{margin:6px 0}
+.small{font-size:12px}.muted{color:var(--muted)}
+.panel{background:linear-gradient(145deg,var(--panel),var(--panel3));border:1px solid var(--line);border-radius:19px;padding:16px;box-shadow:var(--shadow)}
+.section-label{font-size:12px;letter-spacing:.09em;color:var(--purple);font-weight:800;margin:18px 2px 9px}
+.stack{display:grid;gap:11px}
+.tile{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:19px;padding:16px;text-align:left;width:100%;display:flex;align-items:center;gap:13px;box-shadow:var(--shadow);min-height:83px}
+.tile:active,.choice-card:active{transform:scale(.99)}
+.tile-icon{width:48px;height:48px;flex:0 0 48px;border-radius:15px;display:grid;place-items:center;font-size:25px;background:#9164ff26;color:var(--purple)}
+.tile-icon.blue{background:#28baff24;color:var(--blue)}.tile-icon.gold{background:#ffca6625;color:var(--gold)}
+.tile-icon.green{background:#32d6a025;color:var(--green)}.tile-icon.pink{background:#ed5a9b24;color:var(--pink)}
+.tile-copy{flex:1;min-width:0}.tile-copy strong{font-size:16px;display:block}.tile-copy small{font-size:12px;color:var(--muted);display:block;margin-top:3px;line-height:1.45}
+.chevron{font-size:24px;color:var(--muted);padding-left:3px}
+.home-hero{text-align:center;padding:25px 8px 19px;position:relative}
+.logo-mark{width:94px;height:85px;margin:0 auto 13px;display:grid;place-items:center;color:#a77bff;filter:drop-shadow(0 0 19px #8c57ff8a)}
+.logo-mark svg{width:88px;height:80px}
+.home-title{font-size:25px;font-weight:850;letter-spacing:-.02em;margin:0}
+.home-subtitle{font-size:14px;color:var(--muted);margin:6px 0 0}
+.home-learn{background:linear-gradient(120deg,#4632a8,#263b91 60%,#1e4c95);border:1px solid #5360bd;border-radius:20px;padding:19px 17px;display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin:12px 0}
+.home-learn .tile-icon{width:56px;height:56px;flex-basis:56px;font-size:30px;background:#55bfff24;color:#5ac5ff}
+.home-learn strong{font-size:20px}.home-learn small{display:block;color:#d6ddff;font-size:12px}
+.home-quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.quick{min-height:108px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,var(--panel2),var(--panel));padding:12px 5px;text-align:center;box-shadow:var(--shadow)}
+.quick-icon{font-size:25px;margin-bottom:4px;display:block}.quick strong{font-size:14px;display:block}.quick small{font-size:10px;color:var(--muted);display:block;line-height:1.35;margin-top:3px}
+.home-bottom{margin-top:18px;display:flex;justify-content:center}
+.theme-pill{border:1px solid var(--line);background:var(--panel);border-radius:30px;padding:9px 16px;color:var(--muted);font-size:12px;font-weight:700}
+.scenery{height:72px;position:relative;margin:8px -16px -22px;overflow:hidden;opacity:.8;pointer-events:none}
+.scenery:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent,#131d48 94%)}
+.mountain{position:absolute;bottom:-24px;width:120%;height:83px;left:-10%;background:#18295b;clip-path:polygon(0 80%,12% 40%,22% 64%,35% 18%,46% 64%,59% 29%,71% 70%,82% 38%,100% 78%,100% 100%,0 100%)}
+.mountain.back{bottom:-9px;background:#26396e;opacity:.65;transform:scaleX(-1)}
+.content-head{display:flex;align-items:center;gap:7px;margin-bottom:12px}
+.content-head h1{margin:0;flex:1}
+.list-card{width:100%;display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:16px;text-align:left;padding:13px;margin-bottom:9px}
+.list-icon{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:var(--panel2);font-size:20px;flex:0 0 40px}
+.list-main{flex:1;min-width:0}.list-main strong{display:block;font-size:15px}.list-main small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.right-note{font-size:11px;color:var(--muted);text-align:right}
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:50px;background:#9361ff24;color:var(--purple);padding:4px 9px;font-size:11px;font-weight:800}
+.pill.ready{background:#2ed69a20;color:var(--green)}.pill.wait{background:#ffca661f;color:var(--gold)}
+.level-icon{font-size:21px}
+.mode-card{padding:17px;min-height:86px}
+.mode-card .tile-icon{width:47px;height:47px;flex-basis:47px}
+.progress-track{height:7px;border-radius:20px;background:var(--panel2);overflow:hidden;margin:12px 0 14px}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--purple));border-radius:20px}
+.word-panel{text-align:center;padding:20px 15px 17px}
+.word{font-size:clamp(32px,9vw,43px);font-weight:850;letter-spacing:-.04em;line-height:1.2;margin:12px 0 5px}
+.ipa{font-size:16px;color:var(--muted);letter-spacing:.02em}
+.sound-button{border-radius:50px;padding:7px 13px;background:#8e63ff2b;color:#c2a6ff;font-weight:800;margin:12px auto 2px;display:inline-flex;align-items:center;gap:7px}
+[data-theme="light"] .sound-button{color:#6244bd}
+.count-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:15px}
+.count-box{border-radius:12px;background:var(--panel2);padding:9px 3px;text-align:center}
+.count-box span{font-size:10px;color:var(--muted);display:block}.count-box strong{font-size:16px}
+.answer-title{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px}
+.answer-word{font-size:25px;font-weight:850}
+.pos-tag{font-size:11px;font-weight:800;background:#8f62ff29;color:#c1a5ff;border-radius:30px;padding:4px 9px}
+[data-theme="light"] .pos-tag{color:#6748be}
+.answer-section{padding:11px 0 2px;border-bottom:1px solid #7b88ad24}
+.answer-section:last-child{border-bottom:0}
+.answer-section h3{margin:0 0 6px;font-size:13px;color:var(--purple)}
+.answer-section ul{margin:0;padding-left:20px}.answer-section li{padding:2px 0;font-size:14px}
+.example{margin-top:11px;padding:11px;border-radius:12px;background:var(--panel2);font-size:13px}
+.action-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:17px}
+.action-row button{padding:13px 8px;border-radius:14px;font-weight:800}
+.btn-weak{background:#b82f6b;color:#fff}.btn-known{background:#168d70;color:#fff}
+.primary{background:linear-gradient(110deg,#8356e6,#554bcb);color:white;border-radius:14px;padding:13px 17px;font-weight:800}
+.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:14px;padding:12px 15px;font-weight:700}
+.full{width:100%}
+.inline-actions{display:flex;gap:9px;flex-wrap:wrap}
+.segmented{display:flex;gap:6px;background:var(--panel3);border:1px solid var(--line);border-radius:14px;padding:5px;margin-bottom:12px}
+.segmented button{flex:1;padding:9px 5px;border-radius:10px;background:transparent;color:var(--muted);font-size:12px;font-weight:800}
+.segmented button.active{background:var(--purple);color:#fff}
+.lesson-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:9px}
+.lesson-card p{font-size:13px;color:var(--muted)}
+.lesson-card .example{margin-top:8px}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.setting-row:last-child{border-bottom:0}
+.switch{width:48px;height:28px;border-radius:30px;background:#485575;position:relative;flex:0 0 48px}
+.switch:after{content:"";position:absolute;top:4px;left:4px;width:20px;height:20px;background:white;border-radius:50%;transition:.18s}
+.switch.on{background:#358dea}.switch.on:after{left:24px}
+.theme-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.theme-choice{border:1px solid var(--line);background:var(--panel2);border-radius:15px;padding:16px;text-align:center;font-weight:800}
+.theme-choice.selected{border:2px solid var(--purple);background:#8f63ff25}
+.quiz-option{background:var(--panel2);border:1px solid var(--line);padding:12px;border-radius:12px;text-align:left;width:100%;margin:5px 0}
+.quiz-option.correct{border-color:var(--green);background:#239b7625}
+.quiz-option.incorrect{border-color:var(--pink);background:#d6447c25}
+.feedback{padding:12px;background:var(--panel2);border-radius:12px;margin-top:10px;font-size:13px}
+.empty{text-align:center;padding:25px 15px;color:var(--muted)}
+.note{border-left:3px solid var(--purple);padding:8px 11px;background:var(--panel2);border-radius:0 10px 10px 0;font-size:12px;color:var(--muted);margin:10px 0}
+.footer{text-align:center;color:var(--muted);font-size:10px;padding:18px 0 5px}
+@media(min-width:520px){.app{padding-left:22px;padding-right:22px}.home-hero{padding-top:35px}.count-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
 </style>
 </head>
 <body>
 <div class="app">
-<header><div class="brand">Eiken Vocab</div><button class="iconbtn" id="themeBtn" aria-label="テーマ切替">☾ / ☀</button></header>
-<main id="view"></main>
-<div class="footer">学習記録はこの端末内に保存されます。</div>
+ <header class="topbar" id="topbar"></header>
+ <main id="view"></main>
+ <footer class="footer">Eiken Vocab Master · 学習記録はこの端末に保存されます</footer>
 </div>
 <script src="words.js"></script>
 <script>
-const $=s=>document.querySelector(s);
-const view=$("#view");
-const levels=["1級","準1級","2級","準2級プラス","準2級","3級","4級","5級"];
-let state={page:"home",level:"準1級",rangeStart:1,mode:"all",queue:[],pos:0,revealed:false,word:null};
-const STORE="eiken-vocab-progress-v1", THEME="eiken-vocab-theme";
-let progress=JSON.parse(localStorage.getItem(STORE)||"{}");
-function save(){localStorage.setItem(STORE,JSON.stringify(progress))}
-function theme(t){document.documentElement.dataset.theme=t;localStorage.setItem(THEME,t)}
-theme(localStorage.getItem(THEME)||"light");
-$("#themeBtn").onclick=()=>theme(document.documentElement.dataset.theme==="dark"?"light":"dark");
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function count(w,k){return (w[k]||[]).length}
-function levelWords(level){return VOCAB.filter(w=>w.level===level)}
-function home(){state.page="home";view.innerHTML=`
-<h1>英単語を、つながりから学ぶ。</h1><p class="muted">英検レベル別・語源別の単語学習</p>
-<button class="biglearn" id="learn"><strong>📘 学ぶ</strong><small>レベル別で学ぶ・語源で学ぶ</small></button>
-<div class="grid3" style="margin-top:10px">
-<button class="tile" data-page="prepositions">↗<br>前置詞<small>イメージ・使い方</small></button>
-<button class="tile" data-page="parts">文<br>品詞<small>見分け方・語尾</small></button>
-<button class="tile" data-page="pronunciation">♫<br>発音<small>発音記号の読み方</small></button>
-</div>
-<div class="panel"><h3>学習状況</h3><div class="stat"><div><b>${Object.values(progress).filter(x=>x==="known").length}</b><span class="muted">覚えた</span></div><div><b>${Object.values(progress).filter(x=>x==="weak").length}</b><span class="muted">苦手</span></div></div></div>
-<div class="note">現在は動作確認用のサンプル単語を収録しています。各級の単語を追加していくためのアプリ本体です。</div>`;
-$("#learn").onclick=learnMenu;view.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>staticPage(b.dataset.page));}
-function learnMenu(){state.page="learn";view.innerHTML=`<button class="back" id="back">← ホーム</button><h1>学ぶ</h1><div class="list"><button class="listitem" id="byLevel"><span><b>レベル別で学ぶ</b><small class="muted">英検5級〜1級</small></span>›</button><button class="listitem" id="byRoot"><span><b>語源で学ぶ</b><small class="muted">接頭辞・語根・接尾辞から推測する</small></span>›</button></div>`;$("#back").onclick=home;$("#byLevel").onclick=levelMenu;$("#byRoot").onclick=rootMenu}
-function levelMenu(){state.page="levels";view.innerHTML=`<button class="back" id="back">← 学ぶ</button><h1>レベルを選ぶ</h1><div class="list">${levels.map(l=>`<button class="listitem" data-level="${l}"><span><b>${l}</b><small class="muted">${levelWords(l).length}語収録（現在のサンプル）</small></span>›</button>`).join("")}</div>`;$("#back").onclick=learnMenu;view.querySelectorAll("[data-level]").forEach(b=>b.onclick=()=>rangeMenu(b.dataset.level))}
-function rangeMenu(level){state.level=level;let ws=levelWords(level),n=ws.length;let groups=[];for(let i=0;i<n;i+=100)groups.push({start:i+1,end:Math.min(i+100,n)});state.page="ranges";view.innerHTML=`<button class="back" id="back">← 級一覧</button><h1>${level}</h1><p class="muted">${n}語・100語単位でグループ化</p><div class="list">${groups.length?groups.map(g=>`<button class="listitem" data-start="${g.start}"><span><b>${String(g.start).padStart(3,"0")}〜${g.end}</b><small class="muted">${g.end-g.start+1}語</small></span>›</button>`).join(""):`<div class="panel">この級の単語データはこれから追加します。</div>`}</div>`;$("#back").onclick=levelMenu;view.querySelectorAll("[data-start]").forEach(b=>b.onclick=()=>studyMenu(level,+b.dataset.start))}
-function studyMenu(level,start){state.level=level;state.rangeStart=start;let words=levelWords(level).slice(start-1,start-1+100);let end=start+words.length-1;view.innerHTML=`<button class="back" id="back">← 範囲一覧</button><h1>${level} ${start}〜${end}</h1><p class="muted">${words.length}語</p><div class="list">
-<button class="listitem" data-mode="ordered"><span><b>順番に学ぶ</b><small class="muted">収録順に学習</small></span>›</button>
-<button class="listitem" data-mode="random"><span><b>ランダムに学ぶ</b><small class="muted">重複なしで全単語を1周</small></span>›</button>
-<button class="listitem" data-mode="weak"><span><b>苦手を復習</b><small class="muted">この範囲の苦手単語</small></span>›</button>
-<button class="listitem" data-mode="all"><span><b>範囲全体を復習</b><small class="muted">この範囲の全単語</small></span>›</button></div>`;$("#back").onclick=()=>rangeMenu(level);view.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>startStudy(words,b.dataset.mode))}
-function shuffle(a){let x=[...a];for(let i=x.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
-function startStudy(words,mode){let list=mode==="weak"?words.filter(w=>progress[w.id]==="weak"):mode==="random"?shuffle(words):words;if(!list.length){view.innerHTML=`<button class="back" id="back">← 戻る</button><div class="panel">この範囲に苦手として登録された単語はありません。</div>`;$("#back").onclick=()=>studyMenu(state.level,state.rangeStart);return}state.queue=list;state.pos=0;state.mode=mode;state.revealed=false;showCard()}
-function showCard(){let w=state.queue[state.pos];state.word=w;state.revealed=false;let labels=[["意味","meanings"],["語法","usages"],["関連語","related"],["熟語","idioms"],["派生語","derivatives"]];view.innerHTML=`<button class="back" id="exit">← 学習メニュー</button><div class="row between"><span class="muted">${state.level}・${state.rangeStart}〜</span><span class="muted">${state.pos+1} / ${state.queue.length}</span></div><div class="progress"><i style="width:${(state.pos+1)/state.queue.length*100}%"></i></div>
-<div class="panel" style="padding:22px 16px;text-align:center"><div class="word">${esc(w.word)}</div><div class="ipa">${esc(w.ipa||"発音記号未登録")}</div><button class="sound" id="speak">🔊 発音を聞く</button><div class="counts">${labels.map(([name,key])=>`<div class="count"><span>${name}</span><b>${count(w,key)}個</b></div>`).join("")}</div></div>
-<div class="row"><button class="primary" style="width:100%" id="reveal">答えを見る</button></div>`;$("#exit").onclick=()=>studyMenu(state.level,state.rangeStart);$("#speak").onclick=()=>speak(w);$("#reveal").onclick=()=>showAnswer()}
-function speak(w){if(!("speechSynthesis" in window)){alert("このブラウザでは音声読み上げに対応していません。");return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(w.word);u.lang="en-US";u.rate=.85;speechSynthesis.speak(u)}
-function section(title,arr){if(!arr||!arr.length)return "";return `<h3>${title}（${arr.length}個）</h3><ul>${arr.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`}
-function showAnswer(){let w=state.word;view.innerHTML=`<button class="back" id="exit">← 学習メニュー</button><div class="row between"><span class="muted">${state.level}</span><span class="muted">${state.pos+1} / ${state.queue.length}</span></div><div class="panel answer"><h2>${esc(w.word)}</h2>${section("意味",w.meanings)}${section("語法",w.usages)}${section("関連語",w.related)}${section("熟語",w.idioms)}${section("派生語",w.derivatives)}${w.morphemes?.length?`<div class="answerbox"><h3>応用できる語源パーツ</h3><ul>${w.morphemes.map(m=>`<li><b>${esc(m.part)}</b>：${esc(m.meaning)}<br><span class="muted">${esc(m.examples||"")}</span></li>`).join("")}</ul></div>`:""}${w.example?`<div class="answerbox"><h3>例文</h3>${esc(w.example)}<br><span class="muted">${esc(w.translation||"")}</span></div>`:""}
-<div class="choice"><button class="weak" id="weak">苦手</button><button class="known" id="known">覚えた</button></div></div>`;$("#exit").onclick=()=>studyMenu(state.level,state.rangeStart);$("#weak").onclick=()=>mark("weak");$("#known").onclick=()=>mark("known")}
-function mark(v){progress[state.word.id]=v;save();next()}
-function next(){if(state.pos+1<state.queue.length){state.pos++;showCard()}else{view.innerHTML=`<button class="back" id="back">← ホーム</button><div class="panel" style="text-align:center"><h1>このセットは終了！</h1><p class="muted">${state.queue.length}語を学習しました。</p><button class="primary" id="again">もう一度</button></div>`;$("#back").onclick=home;$("#again").onclick=()=>{state.pos=0;showCard()}}}
-function rootMenu(){let roots={};VOCAB.forEach(w=>(w.morphemes||[]).forEach(m=>{roots[m.part]=m.meaning}));view.innerHTML=`<button class="back" id="back">← 学ぶ</button><h1>語源で学ぶ</h1><p class="muted">ほかの単語にも応用できるパーツ</p><div class="list">${Object.keys(roots).length?Object.entries(roots).map(([p,m])=>`<div class="listitem"><span><b>${esc(p)}</b><small class="muted">${esc(m)}</small></span></div>`).join(""):`<div class="panel">語源パーツのデータは単語と一緒に追加されます。</div>`}</div>`;$("#back").onclick=learnMenu}
-function staticPage(p){let data={
-prepositions:["前置詞","前置詞の中心イメージ・意味・語法・熟語を学ぶ。学習データは順次追加します。"],
-parts:["品詞","名詞・動詞・形容詞・副詞の役割、語尾からの推測、文中の位置、例外を学ぶ。"],
-pronunciation:["発音記号の読み方","母音・子音・長短・二重母音・アクセント・音節を学ぶ。"]
-}[p];view.innerHTML=`<button class="back" id="back">← ホーム</button><h1>${data[0]}</h1><div class="panel">${data[1]}</div>`;$("#back").onclick=home}
-home();
-if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+"use strict";
+const $=s=>document.querySelector(s), view=$("#view"), topbar=$("#topbar");
+const LEVELS=[
+ {name:"1級",start:501,end:563,icon:"♛",tone:"gold"},
+ {name:"準1級",start:401,end:500,icon:"💎",tone:"blue"},
+ {name:"2級",start:301,end:400,icon:"✣",tone:"pink"},
+ {name:"準2級プラス",start:201,end:300,icon:"✉",tone:"gold"},
+ {name:"準2級",start:101,end:200,icon:"◇",tone:"green"},
+ {name:"3級",start:1,end:100,icon:"◆",tone:"blue"},
+ {name:"4級",start:null,end:null,icon:"◆",tone:"blue"},
+ {name:"5級",start:null,end:null,icon:"◆",tone:"blue"}
+];
+const STORAGE="eiken-vocab-progress-v1", PREF="eiken-vocab-preferences-v1";
+let progress=JSON.parse(localStorage.getItem(STORAGE)||"{}");
+let prefs=Object.assign({theme:"dark",autoAudio:false,showExamples:true,showIPA:true},JSON.parse(localStorage.getItem(PREF)||"{}"));
+let routeStack=[],renderCurrent=null;
+let study={level:"準1級",offset:0,rangeWords:[],mode:"ordered",queue:[],index:0,current:null,round:0};
+function saveProgress(){localStorage.setItem(STORAGE,JSON.stringify(progress))}
+function savePrefs(){localStorage.setItem(PREF,JSON.stringify(prefs))}
+function applyTheme(){document.documentElement.dataset.theme=prefs.theme}
+applyTheme();
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function nav(fn){if(renderCurrent)routeStack.push(renderCurrent);renderCurrent=fn;fn()}
+function back(){if(routeStack.length){renderCurrent=routeStack.pop();renderCurrent()}else renderHome()}
+function setTop(title="",showBack=false,action=""){topbar.innerHTML=`${showBack?`<button class="back-button" id="topBack">‹ <span>${esc(title||"戻る")}</span></button>`:`<div class="brand-mini">${title?esc(title):"EIKEN VOCAB MASTER"}</div>`}<div>${action}</div>`;let b=$("#topBack");if(b)b.onclick=back}
+function getWords(level){return (window.VOCAB||[]).filter(w=>w.level===level)}
+function allCount(){return (window.VOCAB||[]).length}
+function audio(text){if(!("speechSynthesis"in window)){alert("この端末では音声読み上げに対応していません。");return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=.86;speechSynthesis.speak(u)}
+function homeButton(){return `<button class="icon-button" id="settingsBtn" aria-label="設定">⚙</button>`}
+function renderHome(){
+ routeStack=[];renderCurrent=renderHome;setTop("",false,homeButton());
+ const learned=Object.values(progress).filter(v=>v==="known").length,weak=Object.values(progress).filter(v=>v==="weak").length;
+ view.innerHTML=`
+ <section class="home-hero">
+  <div class="logo-mark"><svg viewBox="0 0 100 86" fill="none" aria-hidden="true"><path d="M8 17C25 8 39 12 50 21v55C37 65 23 63 8 70V17Z" fill="currentColor" opacity=".95"/><path d="M92 17C75 8 61 12 50 21v55c13-11 27-13 42-6V17Z" fill="currentColor" opacity=".8"/><path d="M50 21v55M15 25c11-4 21-2 29 3M85 25c-11-4-21-2-29 3" stroke="#d7c7ff" stroke-width="2" stroke-linecap="round"/></svg></div>
+  <h1 class="home-title">Eiken Vocab Master</h1><p class="home-subtitle">英単語を、つながりから理解する。</p>
+ </section>
+ <button class="home-learn" id="homeLearn"><span class="tile-icon">🎓</span><span><strong>学ぶ</strong><small>レベル別・語源別で学習</small></span><span class="chevron">›</span></button>
+ <div class="home-quick">
+  <button class="quick" data-open="prepositions"><span class="quick-icon" style="color:#52c1ff">♧</span><strong>前置詞</strong><small>イメージで理解</small></button>
+  <button class="quick" data-open="parts"><span class="quick-icon" style="color:#45d5a4">Aa</span><strong>品詞</strong><small>見分け方を学ぶ</small></button>
+  <button class="quick" data-open="pronunciation"><span class="quick-icon" style="color:#b278ff">◖))</span><strong>発音</strong><small>発音記号の読み方</small></button>
+ </div>
+ <div class="home-bottom"><button class="theme-pill" id="themeToggle">${prefs.theme==="dark"?"☾ ダークモード":"☀ ライトモード"}　⌄</button></div>
+ <div class="scenery"><div class="mountain back"></div><div class="mountain"></div></div>
+ `;
+ $("#settingsBtn").onclick=()=>nav(renderSettings);$("#homeLearn").onclick=()=>nav(renderLearnMenu);
+ view.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>nav(({prepositions:renderPrepositions,parts:renderParts,pronunciation:renderPronunciation})[b.dataset.open]));
+ $("#themeToggle").onclick=()=>{prefs.theme=prefs.theme==="dark"?"light":"dark";savePrefs();applyTheme();renderHome()};
+}
+function renderLearnMenu(){
+ setTop("学ぶ",true);
+ view.innerHTML=`<h1>学ぶ</h1><div class="stack">
+ <button class="tile mode-card" id="levelSelect"><span class="tile-icon gold">🏆</span><span class="tile-copy"><strong>レベル別で学ぶ</strong><small>英検の級ごとに単語を学習</small></span><span class="chevron">›</span></button>
+ <button class="tile mode-card" id="rootSelect"><span class="tile-icon blue">🧬</span><span class="tile-copy"><strong>語源で学ぶ</strong><small>同じ語源パーツを持つ単語を学習</small></span><span class="chevron">›</span></button>
+ </div>`;
+ $("#levelSelect").onclick=()=>nav(renderLevels);$("#rootSelect").onclick=()=>nav(renderRoots);
+}
+function renderLevels(){
+ setTop("レベル別で学ぶ",true);
+ const rows=LEVELS.map(l=>{
+  const words=getWords(l.name),target=l.start===null?null:l.end-l.start+1;
+  const registered=words.length;
+  const desc=l.start===null?(registered?`${registered}語収録`:"単語データ準備中"):`（${l.start}〜${l.end}語の枠）`;
+  return `<button class="list-card" data-level="${esc(l.name)}"><span class="list-icon" style="color:var(--${l.tone})">${l.icon}</span><span class="list-main"><strong>${esc(l.name)}</strong><small>${desc} · ${registered}語収録</small></span><span class="right-note">${registered?`<span class="pill ready">${registered}語</span>`:`<span class="pill wait">準備中</span>`}</span><span class="chevron">›</span></button>`;
+ }).join("");
+ view.innerHTML=`<h1>レベル別で学ぶ</h1><p class="muted small">単語は各級の中で難易度順に並びます。1グループ最大100語です。</p>${rows}`;
+ view.querySelectorAll("[data-level]").forEach(b=>b.onclick=()=>{const l=b.dataset.level;nav(()=>renderRanges(l))});
+}
+function renderRanges(level){
+ study.level=level;
+ const words=getWords(level), groups=[];
+ for(let i=0;i<words.length;i+=100)groups.push({offset:i,items:words.slice(i,i+100)});
+ setTop(level,true);
+ view.innerHTML=`<h1>${esc(level)}</h1><p class="muted small">登録されている単語：${words.length}語</p>${groups.length?groups.map((g,i)=>`<button class="list-card" data-offset="${g.offset}"><span class="list-icon">📘</span><span class="list-main"><strong>${String((LEVELS.find(x=>x.name===level)?.start||1)+g.offset).padStart(3,"0")}〜${String((LEVELS.find(x=>x.name===level)?.start||1)+g.offset+g.items.length-1).padStart(3,"0")}</strong><small>${g.items.length}語 · 学習グループ ${i+1}</small></span><span class="chevron">›</span></button>`).join(""):`<div class="panel empty"><div style="font-size:30px">📚</div><strong>この級の単語データは準備中です</strong><p class="small">単語データを追加すると、ここに100語単位で表示されます。</p></div>`}`;
+ view.querySelectorAll("[data-offset]").forEach(b=>b.onclick=()=>nav(()=>renderStudyModes(level,+b.dataset.offset)));
+}
+function renderStudyModes(level,offset){
+ study.level=level;study.offset=offset;
+ const all=getWords(level).slice(offset,offset+100);study.rangeWords=all;
+ const start=(LEVELS.find(x=>x.name===level)?.start||1)+offset,end=start+all.length-1;
+ setTop(`${level} ${String(start).padStart(3,"0")}〜${String(end).padStart(3,"0")}`,true);
+ const weakCount=all.filter(w=>progress[w.id]==="weak").length;
+ view.innerHTML=`<h1>${esc(level)} ${String(start).padStart(3,"0")}〜${String(end).padStart(3,"0")}</h1><p class="muted small" style="margin:0 0 14px">学習方法を選択してください · ${all.length}語</p>
+ <div class="stack">
+ <button class="tile mode-card" data-mode="random"><span class="tile-icon">⤨</span><span class="tile-copy"><strong>ランダムに学ぶ</strong><small>${all.length}語をランダムに出題（1周で全て）</small></span><span class="chevron">›</span></button>
+ <button class="tile mode-card" data-mode="ordered"><span class="tile-icon blue">☷</span><span class="tile-copy"><strong>順番に学ぶ</strong><small>1つずつ確認します</small></span><span class="chevron">›</span></button>
+ <button class="tile mode-card" data-mode="weak"><span class="tile-icon pink">!</span><span class="tile-copy"><strong>苦手な単語を復習</strong><small>苦手に登録した単語のみ · ${weakCount}語</small></span><span class="chevron">›</span></button>
+ </div>
+ <div class="note">「範囲全体を復習」は設けず、順番・ランダム・苦手の3つに整理しています。</div>`;
+ view.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>startStudy(b.dataset.mode));
+}
+function shuffled(a){const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
+function startStudy(mode){
+ study.mode=mode;study.round++;
+ const list=mode==="weak"?study.rangeWords.filter(w=>progress[w.id]==="weak"):mode==="random"?shuffled(study.rangeWords):[...study.rangeWords];
+ if(!list.length){renderEmptyWeak();return}
+ study.queue=list;study.index=0;showFlashcard();
+}
+function renderEmptyWeak(){
+ renderCurrent=renderEmptyWeak;setTop("苦手な単語を復習",true);
+ view.innerHTML=`<div class="panel empty"><div style="font-size:36px">🌟</div><h2>苦手な単語はありません</h2><p class="small">この範囲で「苦手」にした単語がここに表示されます。</p><button class="primary full" id="backMode" style="margin-top:14px">学習方法に戻る</button></div>`;
+ $("#backMode").onclick=back;
+}
+const CATEGORIES=[["意味","meanings"],["語法","grammar"],["コロケーション","collocations"],["関連語","related"],["熟語","idioms"],["派生語","derivatives"]];
+function showFlashcard(){
+ renderCurrent=showFlashcard;const w=study.queue[study.index];study.current=w;
+ setTop("学習中",true,`<span class="small muted">${study.index+1} / ${study.queue.length}</span>`);
+ const start=(LEVELS.find(x=>x.name===study.level)?.start||1)+study.offset;
+ view.innerHTML=`<div class="small muted">${esc(study.level)}　${String(start).padStart(3,"0")}〜 · ${study.index+1}/${study.queue.length}</div>
+ <div class="progress-track"><div class="progress-fill" style="width:${(study.index+1)/study.queue.length*100}%"></div></div>
+ <section class="panel word-panel">
+ <div class="word">${esc(w.word)}</div>
+ ${prefs.showIPA?`<div class="ipa">${esc(w.ipa||"発音記号未登録")}</div>`:""}
+ <button class="sound-button" id="wordAudio">🔊 音声を聞く</button>
+ <div class="count-grid">${CATEGORIES.map(([label,key])=>`<div class="count-box"><span>${label}</span><strong>${(w[key]||[]).length}</strong></div>`).join("")}</div>
+ </section>
+ <button class="primary full" id="reveal">答えを見る</button>`;
+ $("#wordAudio").onclick=()=>audio(w.word);$("#reveal").onclick=showAnswer;
+ if(prefs.autoAudio)setTimeout(()=>audio(w.word),180);
+}
+function block(label,items){if(!items||!items.length)return "";return `<section class="answer-section"><h3>${label}（${items.length}件）</h3><ul>${items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>`}
+function showAnswer(){
+ routeStack.push(showFlashcard);renderCurrent=showAnswer;const w=study.current;setTop("答え",true);
+ const pos=(w.partsOfSpeech||[]).map(x=>`<span class="pos-tag">${esc(x)}</span>`).join("");
+ view.innerHTML=`<div class="small muted">${esc(study.level)} · ${study.index+1}/${study.queue.length}</div><div class="progress-track"><div class="progress-fill" style="width:${(study.index+1)/study.queue.length*100}%"></div></div>
+ <div class="panel">
+ <div class="answer-title"><span class="answer-word">${esc(w.word)}</span>${pos}</div>
+ ${block("意味",w.meanings)}${block("語法",w.grammar)}${block("コロケーション",w.collocations)}${block("関連語",w.related)}${block("熟語・関連表現",w.idioms)}${block("派生語",w.derivatives)}
+ ${(w.morphemes||[]).length?`<section class="answer-section"><h3>応用できる語源パーツ</h3><ul>${w.morphemes.map(m=>`<li><b>${esc(m.part)}</b>：${esc(m.meaning)}<br><span class="muted small">${esc(m.examples||"")}</span></li>`).join("")}</ul></section>`:""}
+ ${prefs.showExamples&&w.example?`<div class="example"><b>例文</b><br>${esc(w.example)}<br><span class="muted">${esc(w.translation||"")}</span><button class="sound-button" id="exampleAudio">🔊 例文を聞く</button></div>`:""}
+ <div class="action-row"><button class="btn-weak" id="markWeak">× 苦手</button><button class="btn-known" id="markKnown">✓ 覚えた</button></div>
+ </div>`;
+ $("#markWeak").onclick=()=>markWord("weak");$("#markKnown").onclick=()=>markWord("known");
+ const e=$("#exampleAudio");if(e)e.onclick=()=>audio(w.example);
+}
+function markWord(status){progress[study.current.id]=status;saveProgress();if(routeStack[routeStack.length-1]===showFlashcard)routeStack.pop();advanceWord()}
+function advanceWord(){if(study.index+1<study.queue.length){study.index++;showFlashcard()}else showCompletion()}
+function showCompletion(){
+ renderCurrent=showCompletion;setTop("学習完了",true);
+ const weakLeft=study.rangeWords.filter(w=>progress[w.id]==="weak").length;
+ const allWords=getWords(study.level),nextOffset=study.offset+100,hasNext=nextOffset<allWords.length;
+ view.innerHTML=`<div class="panel empty"><div style="font-size:43px">✨</div><h1>このセットは終了！</h1><p>${study.queue.length}語を学習しました。</p><p class="muted small">この範囲の苦手：${weakLeft}語</p>
+ <div class="stack" style="margin-top:18px">
+ <button class="primary full" id="again">もう一度</button>
+ <button class="secondary full" id="method">学習方法に戻る</button>
+ ${hasNext?`<button class="secondary full" id="nextRange">次の範囲へ →</button>`:""}
+ <button class="secondary full" id="chooseAnother">別の級・範囲を選ぶ</button>
+ <button class="secondary full" id="home">ホームに戻る</button>
+ </div></div>`;
+ $("#again").onclick=()=>startStudy(study.mode);
+ $("#method").onclick=()=>nav(()=>renderStudyModes(study.level,study.offset));
+ $("#home").onclick=()=>{routeStack=[];renderHome()};
+ const nx=$("#nextRange");if(nx)nx.onclick=()=>{study.offset=nextOffset;nav(()=>renderStudyModes(study.level,nextOffset))};
+ $("#chooseAnother").onclick=()=>nav(renderLevels);
+}
+const ROOTS=[
+ {part:"co- / com- / con-",meaning:"共に、一緒に",examples:"cooperate, coexist, connect",note:"後ろの音に合わせて形が変わることがあります。"},
+ {part:"dis-",meaning:"反対・否定、分離",examples:"disagree, disappear, disconnect",note:"すべての単語で同じ意味になるわけではありません。"},
+ {part:"pre-",meaning:"前もって、前に",examples:"preview, predict, prewar",note:"時間・順序として「前」を表すことが多いパーツです。"},
+ {part:"re-",meaning:"再び、元に戻して",examples:"rewrite, rebuild, return",note:"語によっては強調など別の歴史的用法もあります。"},
+ {part:"under-",meaning:"下に、不十分に",examples:"underground, underestimate, underlie",note:"「下」から「不足」の意味に広がることがあります。"},
+ {part:"port",meaning:"運ぶ",examples:"transport, import, export, portable",note:"語源上「運ぶ」に関係する語根です。"},
+ {part:"spect / spec",meaning:"見る、観察する",examples:"inspect, spectator, perspective",note:"つづりは語の中で変化することがあります。"},
+ {part:"vis / vid",meaning:"見る",examples:"visible, vision, video",note:"ラテン語由来の「見る」に関係する語根です。"},
+ {part:"-able / -ible",meaning:"〜できる、〜に適した",examples:"readable, possible, accessible",note:"主に形容詞を作ります。"},
+ {part:"-tion / -sion",meaning:"行為・状態・結果を表す名詞",examples:"creation, decision, expansion",note:"動詞から名詞を作る代表的な接尾辞です。"},
+ {part:"-ment",meaning:"行為・結果・状態を表す名詞",examples:"development, agreement, movement",note:"主に動詞から名詞を作ります。"},
+ {part:"-ive",meaning:"〜の性質を持つ、〜に関する",examples:"active, creative, effective",note:"形容詞を作ることが多い接尾辞です。"},
+ {part:"-ity",meaning:"性質・状態を表す名詞",examples:"ability, equality, curiosity",note:"形容詞に対応する名詞でよく使われます。"},
+ {part:"-less",meaning:"〜がない",examples:"careless, powerless, endless",note:"名詞に付いて形容詞を作ることが多いです。"}
+];
+function renderRoots(){
+ setTop("語源で学ぶ",true);
+ view.innerHTML=`<h1>語源パーツで学ぶ</h1><p class="muted small">単語の歴史を暗記するのではなく、ほかの単語にも応用できるパーツを学びます。</p>${ROOTS.map((r,i)=>`<button class="list-card" data-root="${i}"><span class="list-icon">🧩</span><span class="list-main"><strong>${esc(r.part)}</strong><small>${esc(r.meaning)}</small></span><span class="chevron">›</span></button>`).join("")}`;
+ view.querySelectorAll("[data-root]").forEach(b=>b.onclick=()=>nav(()=>renderRootDetail(+b.dataset.root)));
+}
+function renderRootDetail(i){const r=ROOTS[i];setTop("語源パーツ",true);view.innerHTML=`<h1>${esc(r.part)}</h1><div class="panel"><span class="pill">語源パーツ</span><h2 style="margin-top:10px">${esc(r.meaning)}</h2><h3>例</h3><p>${esc(r.examples)}</p><div class="note">${esc(r.note)}</div></div>`}
+const PREPS=[
+ {w:"in",image:"内側・範囲の中",meaning:"〜の中に／〜で／〜の間に",uses:["場所：in the room / in Japan","時間：in July / in 2026 / in the morning","状態：in trouble / in danger"],pattern:"interested in A / succeed in doing",ex:"She lives in Kyoto.",tr:"彼女は京都に住んでいる。"},
+ {w:"on",image:"面に接している",meaning:"〜の上に／〜に（曜日・日付）",uses:["接触：on the table","曜日・日付：on Monday / on May 5","媒体・手段：on TV / on the Internet"],pattern:"depend on A / focus on A",ex:"The book is on the desk.",tr:"その本は机の上にある。"},
+ {w:"at",image:"一点を指す",meaning:"〜で／〜に（時刻・地点）",uses:["地点：at the station / at home","時刻：at 7:30 / at noon","状況：at work / at risk"],pattern:"be good at A / look at A",ex:"Meet me at the entrance.",tr:"入口で会おう。"},
+ {w:"to",image:"目的地・到達点へ向かう",meaning:"〜へ／〜に",uses:["方向・到達：go to school","相手：give it to her","範囲：from A to B"],pattern:"listen to A / be similar to A",ex:"We walked to the station.",tr:"私たちは駅まで歩いた。"},
+ {w:"for",image:"目的・利益・期間",meaning:"〜のために／〜に向けて／〜の間",uses:["目的・利益：a gift for you","期間：for two hours","用途：a tool for cutting"],pattern:"be responsible for A / apply for A",ex:"I bought this for my sister.",tr:"妹のためにこれを買った。"},
+ {w:"from",image:"出発点・起点",meaning:"〜から／〜出身の",uses:["場所：from Tokyo","時間：from Monday","原因・材料：suffer from stress"],pattern:"prevent A from doing / differ from A",ex:"This train comes from Osaka.",tr:"この列車は大阪から来る。"},
+ {w:"of",image:"部分・所属・関係",meaning:"〜の／〜でできた",uses:["所属・関係：the roof of the house","部分：one of my friends","材料・内容：a cup of tea"],pattern:"be afraid of A / be proud of A",ex:"The color of the sky changed.",tr:"空の色が変わった。"},
+ {w:"with",image:"一緒・付帯・道具",meaning:"〜と一緒に／〜を使って／〜を持つ",uses:["同伴：with my friend","道具：cut with a knife","特徴：a girl with blue eyes"],pattern:"agree with A / be satisfied with A",ex:"She wrote with a pencil.",tr:"彼女は鉛筆で書いた。"},
+ {w:"by",image:"そば・手段・行為者・期限",meaning:"〜のそばに／〜によって／〜までに",uses:["近接：by the window","手段：by bus / by email","受動態の行為者：written by her","期限：by Friday"],pattern:"by doing / learn by experience",ex:"The novel was written by him.",tr:"その小説は彼によって書かれた。"},
+ {w:"about",image:"中心の周り・話題",meaning:"〜について／約〜",uses:["話題：talk about music","概数：about ten people","関連：a book about science"],pattern:"be concerned about A / think about A",ex:"We talked about the future.",tr:"私たちは将来について話した。"},
+ {w:"into",image:"外から内への移動・変化",meaning:"〜の中へ／〜に変化して",uses:["移動：go into the room","変化：turn water into ice","衝突：run into a problem"],pattern:"translate A into B / get into A",ex:"The caterpillar turned into a butterfly.",tr:"毛虫は蝶になった。"},
+ {w:"onto",image:"面の上へ移動",meaning:"〜の上へ",uses:["移動先の面：jump onto the platform","移動・配置：put the bag onto the chair"],pattern:"climb onto A / move onto A",ex:"The cat jumped onto the wall.",tr:"猫は塀の上に飛び乗った。"},
+ {w:"over",image:"上方・覆う・越える",meaning:"〜の上に／〜を越えて／〜以上",uses:["上方：a plane over the city","横断：walk over the bridge","数量：over 100 people"],pattern:"talk over A（話し合う） / get over A（乗り越える）",ex:"A bridge goes over the river.",tr:"橋が川に架かっている。"},
+ {w:"under",image:"下・範囲内・影響下",meaning:"〜の下に／〜未満／〜のもとで",uses:["位置：under the table","数量：under 18","状態：under pressure"],pattern:"under construction / under control",ex:"The village is under the bridge.",tr:"その村は橋の下にある。"},
+ {w:"between",image:"区切られたものの間",meaning:"〜の間に",uses:["位置：between A and B","関係：an agreement between the countries","選択：choose between A and B"],pattern:"between you and me",ex:"The shop is between the bank and the post office.",tr:"その店は銀行と郵便局の間にある。"},
+ {w:"among",image:"集団の中にいる",meaning:"〜の中で／〜の間で",uses:["集団：among the students","分配：divide it among them","範囲：among the best"],pattern:"popular among A / among other things",ex:"She was sitting among her friends.",tr:"彼女は友人たちの中に座っていた。"},
+ {w:"through",image:"内部を通り抜ける",meaning:"〜を通って／〜を通じて",uses:["通過：through the tunnel","期間の全体：through the night","手段・経験：learn through experience"],pattern:"go through A / get through A",ex:"We drove through the forest.",tr:"私たちは森の中を車で通り抜けた。"},
+ {w:"across",image:"反対側まで横切る",meaning:"〜を横切って／向こう側に",uses:["横断：across the street","広がり：across the country","向こう側：the store across the road"],pattern:"come across A（偶然出会う）",ex:"They walked across the bridge.",tr:"彼らは橋を歩いて渡った。"},
+ {w:"during",image:"ある期間・出来事の内部",meaning:"〜の間に",uses:["後ろは名詞：during the summer","出来事：during the meeting","during + 名詞。節を続けるなら while を使う"],pattern:"during the day / during the war",ex:"I fell asleep during the movie.",tr:"映画の間に眠ってしまった。"},
+ {w:"since",image:"過去の起点から現在まで",meaning:"〜以来",uses:["時点：since 2020","起点を表す名詞句：since last summer","現在完了とよく使う"],pattern:"ever since / since then",ex:"I have lived here since 2020.",tr:"私は2020年からここに住んでいる。"},
+ {w:"until",image:"ある時点まで続く",meaning:"〜まで（ずっと）",uses:["期限・継続：until Friday","時点：wait until 6","動作の継続を意識する"],pattern:"until then / up until now",ex:"The library is open until 8 p.m.",tr:"図書館は午後8時まで開いている。"},
+ {w:"without",image:"何かを伴わない",meaning:"〜なしで",uses:["不在：without money","行為：without saying a word","後ろは名詞または動名詞"],pattern:"without hesitation / without doing",ex:"He left without saying goodbye.",tr:"彼はさよならを言わずに去った。"},
+ {w:"against",image:"接触・反対方向から押し返す",meaning:"〜に反対して／〜に接して",uses:["反対：against the proposal","接触：lean against the wall","対抗：play against a strong team"],pattern:"be against A / protect A against B",ex:"They voted against the plan.",tr:"彼らはその計画に反対票を投じた。"}
+];
+function renderPrepositions(){
+ setTop("前置詞",true);
+ view.innerHTML=`<h1>前置詞</h1><p class="muted small">日本語訳だけで覚えず、中心イメージから使い分けよう。</p>
+ <div class="segmented" id="prepFilter"><button class="active" data-filter="all">すべて</button><button data-filter="place">場所・方向</button><button data-filter="time">時間</button><button data-filter="relation">関係・その他</button></div>
+ <div id="prepList">${prepCards("all")}</div>`;
+ $("#prepFilter").querySelectorAll("button").forEach(b=>b.onclick=()=>{$("#prepFilter").querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b));$("#prepList").innerHTML=prepCards(b.dataset.filter);bindPrepCards()});bindPrepCards();
+}
+function prepCards(filter){const time=["in","on","at","for","from","by","during","since","until"];const place=["in","on","at","to","from","into","onto","over","under","between","among","through","across","against"];return PREPS.map((p,i)=>({p,i})).filter(({p})=>filter==="all"||(filter==="time"&&time.includes(p.w))||(filter==="place"&&place.includes(p.w))||(filter==="relation"&&!time.includes(p.w)&&!place.includes(p.w))).map(({p,i})=>`<button class="list-card" data-prep="${i}"><span class="list-icon">↗</span><span class="list-main"><strong style="font-size:17px">${p.w}</strong><small>${esc(p.image)} · ${esc(p.meaning)}</small></span><span class="chevron">›</span></button>`).join("")}
+function bindPrepCards(){view.querySelectorAll("[data-prep]").forEach(b=>b.onclick=()=>nav(()=>renderPrepDetail(+b.dataset.prep)))}
+function renderPrepDetail(i){const p=PREPS[i];setTop("前置詞",true);view.innerHTML=`<h1>${esc(p.w)}</h1><div class="panel"><span class="pill">中心イメージ</span><h2 style="font-size:20px;margin-top:9px">${esc(p.image)}</h2><h3>主な意味</h3><p>${esc(p.meaning)}</p><h3>使い方</h3><ul>${p.uses.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><h3>よく使う形</h3><p>${esc(p.pattern)}</p>${p.w==="since"?`<div class="note">since + 主語・動詞の文を続ける場合は接続詞の用法です。このページでは since + 名詞句の前置詞用法を扱います。</div>`:""}<div class="example"><b>例文</b><br>${esc(p.ex)}<br><span class="muted">${esc(p.tr)}</span><button class="sound-button" id="prepAudio">🔊 例文を聞く</button></div></div>`;$("#prepAudio").onclick=()=>audio(p.ex)}
+const PARTS=[
+ {name:"名詞",type:"内容語",role:"人・物・事・概念などの名前。主語・目的語・補語になれる。",clue:"a / the / my などの後ろ、形容詞の後ろに置かれることが多い。-tion, -ment, -ness, -ity などは名詞の手がかり。",example:"The decision changed everything.",tr:"その決定がすべてを変えた。"},
+ {name:"代名詞",type:"機能語",role:"名詞や名詞句の代わりに使う。",clue:"主格（I, she）、目的格（me, her）、所有（mine, hers）、再帰（myself）など形を確認する。",example:"She gave it to me.",tr:"彼女はそれを私にくれた。"},
+ {name:"動詞（一般動詞）",type:"内容語",role:"動作・状態を表し、文の述語の中心になる。",clue:"主語の後ろに置かれることが多い。三単現の-s、過去形-ed・不規則変化も確認。",example:"They consider the proposal carefully.",tr:"彼らはその提案を慎重に検討する。"},
+ {name:"助動詞",type:"機能語",role:"動詞に意味や文法機能を加える。法助動詞のほか、進行形・受動態の be、完了形の have、疑問・否定の do などの一次助動詞もある。",clue:"法助動詞は can, could, may, might, must, shall, should, will, would などで、後ろに動詞の原形を置く。be + -ing / 過去分詞、have + 過去分詞、do + 動詞の原形も助動詞の働き。be・have・do は単独で使うと一般動詞・連結動詞になる場合もある。",example:"You should check the details.",tr:"詳細を確認したほうがよい。"},
+ {name:"be動詞",type:"動詞",role:"主語と補語をつなぎ、状態・身分・所在を表す。進行形・受動態を作る助動詞にもなる。",clue:"am / is / are / was / were / be / been / being。後ろに形容詞・名詞・場所表現などが来る。",example:"The results are important.",tr:"その結果は重要だ。"},
+ {name:"形容詞",type:"内容語",role:"名詞を説明したり、be動詞などの後ろで主語の状態を説明したりする。",clue:"名詞の前、be / become / seem などの後ろ。-able, -ful, -ous, -ive, -al などが手がかり。",example:"It was a difficult decision.",tr:"それは難しい決定だった。"},
+ {name:"副詞",type:"内容語",role:"動詞・形容詞・他の副詞・文全体などを説明する。",clue:"-ly が多いが、friendly などの例外もある。位置は意味や強調によって変わる。",example:"She explained the idea clearly.",tr:"彼女はその考えを明確に説明した。"},
+ {name:"前置詞",type:"機能語",role:"名詞・代名詞などを伴い、場所・時間・方向・関係を示す。",clue:"前置詞 + 名詞相当語句で前置詞句を作る。in, on, at, by, with, for など。",example:"The keys are on the table.",tr:"鍵はテーブルの上にある。"},
+ {name:"接続詞",type:"機能語",role:"語・句・節をつなぐ。",clue:"等位接続詞 and / but / or、従属接続詞 because / although / if / while など。",example:"Although it was raining, we went out.",tr:"雨が降っていたが、私たちは出かけた。"},
+ {name:"限定詞・冠詞",type:"機能語",role:"名詞の前で、どれか・いくつか・誰のものかなどを示す。",clue:"a / an / the、this / those、my / their、some / each / every など。名詞の前の位置に注目。",example:"Each student received a copy.",tr:"それぞれの生徒が一部ずつ受け取った。"},
+ {name:"間投詞",type:"その他",role:"驚き・喜び・呼びかけなどを短く表す。",clue:"文の構造から独立して使われることが多い。oh, wow, hey など。",example:"Wow, that is impressive!",tr:"わあ、それはすごい！"},
+ {name:"数詞",type:"その他",role:"数や順序を表す。文中では限定詞・代名詞的に使われることもある。",clue:"one, two, first, second など。使われ方により品詞分類が異なる文法体系もある。",example:"Three students joined the team.",tr:"3人の生徒がチームに加わった。"},
+ {name:"小辞（particle）",type:"機能語",role:"句動詞などで動詞と結びつき、意味を作る短い語。",clue:"look up the word の up のような語。前置詞と同じ形でも、文中の働きで見分ける。",example:"Please turn off the light.",tr:"明かりを消してください。"}
+];
+function renderParts(){
+ setTop("品詞",true);
+ view.innerHTML=`<h1>品詞を整理する</h1><p class="muted small">単語の形だけで決めつけず、文の中での働きも見る。</p>
+ <div class="panel"><h2>まずは大きく2つ</h2><p><span class="pill">内容語</span> 名詞・一般動詞・形容詞・副詞など。内容の中心を表す。</p><p><span class="pill">機能語</span> 助動詞・前置詞・接続詞・代名詞・限定詞など。文の構造や関係を作る。</p><p class="muted small">分類の仕方は文法書によって少し異なることがあります。</p></div>
+ <div class="section-label">品詞一覧</div>${PARTS.map((p,i)=>`<button class="list-card" data-part="${i}"><span class="list-icon">Aa</span><span class="list-main"><strong>${esc(p.name)}</strong><small>${esc(p.type)} · ${esc(p.role)}</small></span><span class="chevron">›</span></button>`).join("")}
+ <button class="tile mode-card" id="startPartsQuiz"><span class="tile-icon green">✓</span><span class="tile-copy"><strong>品詞の見分け方ミニテスト</strong><small>文の中での働きを見分けよう</small></span><span class="chevron">›</span></button>`;
+ view.querySelectorAll("[data-part]").forEach(b=>b.onclick=()=>nav(()=>renderPartDetail(+b.dataset.part)));$("#startPartsQuiz").onclick=()=>nav(()=>renderPartsQuiz());
+}
+function renderPartDetail(i){const p=PARTS[i];setTop("品詞",true);view.innerHTML=`<h1>${esc(p.name)}</h1><div class="panel"><span class="pill">${esc(p.type)}</span><h3>働き</h3><p>${esc(p.role)}</p><h3>見分けるヒント</h3><p>${esc(p.clue)}</p><div class="example"><b>例文</b><br>${esc(p.example)}<br><span class="muted">${esc(p.tr)}</span><button class="sound-button" id="partAudio">🔊 例文を聞く</button></div></div>`;$("#partAudio").onclick=()=>audio(p.example)}
+const PART_QUIZ=[
+ {q:"She can swim very well. の can は？",opts:["一般動詞","助動詞","形容詞","前置詞"],a:1,why:"can は可能を表し、後ろに動詞の原形 swim を続ける助動詞。"},
+ {q:"a beautiful garden の beautiful は？",opts:["名詞","副詞","形容詞","接続詞"],a:2,why:"beautiful は名詞 garden の性質を説明している形容詞。"},
+ {q:"He arrived after lunch. の after は？",opts:["前置詞","助動詞","代名詞","間投詞"],a:0,why:"after の後ろに名詞 lunch が続き、時間関係を示す前置詞。"},
+ {q:"They carefully checked the data. の carefully は？",opts:["形容詞","副詞","名詞","限定詞"],a:1,why:"carefully は動詞 checked の様子を説明する副詞。"},
+ {q:"Although it was cold, we went out. の Although は？",opts:["前置詞","接続詞","助動詞","代名詞"],a:1,why:"Although は後ろに主語と動詞を含む節を導く従属接続詞。"},
+ {q:"The decision was difficult. の decision は？",opts:["名詞","動詞","副詞","前置詞"],a:0,why:"the の後ろで主語の中心になっている名詞。"}
+];
+let quizState={index:0,score:0,answered:false};
+function renderPartsQuiz(){quizState={index:0,score:0,answered:false};showPartsQuizQ()}
+function showPartsQuizQ(){const q=PART_QUIZ[quizState.index];setTop("品詞ミニテスト",true);view.innerHTML=`<h1>品詞ミニテスト</h1><p class="muted small">${quizState.index+1} / ${PART_QUIZ.length} 問</p><div class="progress-track"><div class="progress-fill" style="width:${(quizState.index+1)/PART_QUIZ.length*100}%"></div></div><div class="panel"><h2>${esc(q.q)}</h2>${q.opts.map((o,i)=>`<button class="quiz-option" data-answer="${i}">${esc(o)}</button>`).join("")}<div id="feedback"></div></div>`;view.querySelectorAll("[data-answer]").forEach(b=>b.onclick=()=>{if(quizState.answered)return;quizState.answered=true;let n=+b.dataset.answer,ok=n===q.a;if(ok)quizState.score++;view.querySelectorAll("[data-answer]").forEach((x,i)=>{x.disabled=true;if(i===q.a)x.classList.add("correct");if(i===n&&!ok)x.classList.add("incorrect")});$("#feedback").innerHTML=`<div class="feedback"><b>${ok?"正解！":"もう一度確認しよう"}</b><br>${esc(q.why)}<button class="primary full" id="quizNext" style="margin-top:10px">${quizState.index+1===PART_QUIZ.length?"結果を見る":"次の問題"}</button></div>`;$("#quizNext").onclick=()=>{quizState.index++;if(quizState.index<PART_QUIZ.length){quizState.answered=false;showPartsQuizQ()}else showQuizResult()}})}
+function showQuizResult(){setTop("テスト結果",true);view.innerHTML=`<div class="panel empty"><div style="font-size:40px">🎉</div><h1>${quizState.score} / ${PART_QUIZ.length} 問正解</h1><p class="muted">品詞は、単語の位置と文中での働きを合わせて判断しよう。</p><button class="primary full" id="retry">もう一度挑戦</button><button class="secondary full" id="backParts" style="margin-top:9px">品詞一覧へ戻る</button></div>`;$("#retry").onclick=()=>nav(()=>renderPartsQuiz());$("#backParts").onclick=renderParts}
+const PHON_GROUPS=[
+ {name:"短母音・長母音",symbols:[
+  ["/iː/","see","口を横に引き、比較的長く「イー」。"],["/ɪ/","sit","/iː/ より短く、力を抜いた「イ」。"],["/e/","bed","口を少し開けた「エ」。辞書により /ɛ/ 表記もある。"],["/æ/","cat","口を大きく開き、「ア」と「エ」の中間。"],["/ɑː/","father","口を縦に開く「アー」。主に英式表記で長さを示す。"],["/ʌ/","cup","短く力を抜いた「ア」。"],["/ɔː/","thought","唇を丸めた「オー」。地域差がある。"],["/ʊ/","good","短く弱めの「ウ」。"],["/uː/","blue","唇を丸めて長めの「ウー」。"],["/ə/","about","力を抜いた曖昧母音。弱い音節によく現れる。"],["/ɜːr/","bird","米音では r を伴う母音。英式では /ɜː/ と表すことが多い。"]
+ ]},
+ {name:"二重母音",symbols:[
+  ["/eɪ/","day","「エ」から「イ」へ滑らかに移る。"],["/aɪ/","time","「ア」から「イ」へ移る。"],["/ɔɪ/","boy","「オ」から「イ」へ移る。"],["/aʊ/","house","「ア」から「ウ」へ移る。"],["/oʊ/","go","「オ」から「ウ」へ移る。主に米音表記。"],["/ɪr/","near","「イ」から r 音へ移る米音の例。"],["/er/","hair","「エ」から r 音へ移る米音の例。"],["/ʊr/","tour","辞書・地域によって発音差が大きい。"]
+ ]},
+ {name:"子音",symbols:[
+  ["/p/・/b/","pen / bed","唇を閉じてから開く。/p/ は無声音、/b/ は有声音。"],["/t/・/d/","ten / dog","舌先を歯茎付近につけて離す。"],["/k/・/g/","cat / go","舌の後ろを上あごの奥につけて離す。"],["/f/・/v/","fan / van","上の歯を下唇に軽く当てる。/v/ は声を出す。"],["/θ/・/ð/","think / this","舌先を上下の歯の間に軽く置く。/ð/ は有声音。"],["/s/・/z/","sip / zoo","歯の間から息を出す。/z/ は声を出す。"],["/ʃ/・/ʒ/","she / vision","唇を少し丸め、息を摩擦させる。"],["/tʃ/・/dʒ/","chair / job","破裂のあとに摩擦が続く音。"],["/m/・/n/・/ŋ/","man / no / sing","鼻に息を通す。/ŋ/ は sing の語末の音。"],["/l/・/r/","light / right","舌の位置が異なる。日本語のラ行と同じではない。"],["/h/・/w/・/j/","hat / we / yes","息・唇の丸め・「イ」から始まる滑らかな音。"]
+ ]}
+];
+function renderPronunciation(){
+ setTop("発音",true);
+ view.innerHTML=`<h1>発音記号の読み方</h1><p class="muted small">音声ボタンだけでなく、記号・口の動き・アクセントをセットで理解しよう。</p>
+ <div class="panel"><h2>まず覚える3つの記号</h2><p><b>/ˈ/</b> 第一アクセント（強く読む音節）の直前に置く。</p><p><b>/ˌ/</b> 第二アクセントの直前に置く。</p><p><b>/ː/</b> 長い母音を表す記号。辞書によって表記に違いがある。</p><div class="note">発音記号は辞書の方式やアメリカ英語・イギリス英語で表記が異なることがあります。ここでは主に学習用の代表例を示します。</div></div>
+ <div class="section-label">音の種類</div>${PHON_GROUPS.map((g,i)=>`<button class="list-card" data-phongroup="${i}"><span class="list-icon">♫</span><span class="list-main"><strong>${esc(g.name)}</strong><small>${g.symbols.length}種類の音を確認</small></span><span class="chevron">›</span></button>`).join("")}
+ <div class="section-label">アクセントと音節</div><div class="lesson-card"><h3>音節（syllable）</h3><p>単語を発音するときの音のまとまり。たとえば computer は com・pu・ter の3音節。</p><button class="sound-button" data-say="computer">🔊 computer</button></div>
+ <div class="lesson-card"><h3>単語アクセント</h3><p>強く・はっきり読む音節。発音記号の /ˈ/ の位置を確認し、そこを中心にリズムを作る。</p><button class="sound-button" data-say="photograph photography photographic">🔊 photograph / photography / photographic</button></div>
+ <div class="lesson-card"><h3>弱形と曖昧母音 /ə/</h3><p>機能語や弱い音節では、母音が弱く短い /ə/ になることがある。すべての母音を同じ強さで読まない。</p><button class="sound-button" data-say="about support banana">🔊 about / support / banana</button></div>`;
+ view.querySelectorAll("[data-phongroup]").forEach(b=>b.onclick=()=>nav(()=>renderPhonGroup(+b.dataset.phongroup)));view.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>audio(b.dataset.say));
+}
+function renderPhonGroup(i){const g=PHON_GROUPS[i];setTop("発音記号",true);view.innerHTML=`<h1>${esc(g.name)}</h1><p class="muted small">記号を見て音を確認し、例の単語を聞いてみよう。</p>${g.symbols.map(x=>`<div class="lesson-card"><div class="row" style="justify-content:space-between;align-items:center"><strong style="font-size:19px">${esc(x[0])}</strong><button class="sound-button" data-say="${esc(x[1])}">🔊 ${esc(x[1])}</button></div><p>${esc(x[2])}</p></div>`).join("")}`;view.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>audio(b.dataset.say))}
+function renderSettings(){
+ setTop("設定",true);
+ view.innerHTML=`<h1>設定</h1>
+ <div class="panel"><h3 style="margin-top:0">表示モード</h3><div class="theme-choices"><button class="theme-choice ${prefs.theme==="dark"?"selected":""}" data-themechoice="dark">🌙<br>ダークモード</button><button class="theme-choice ${prefs.theme==="light"?"selected":""}" data-themechoice="light">☀<br>ライトモード</button></div></div>
+ <div class="panel"><h3 style="margin-top:0">学習の設定</h3>
+ <div class="setting-row"><span><b>音声の自動再生</b><br><small class="muted">単語を表示したときに読み上げる</small></span><button class="switch ${prefs.autoAudio?"on":""}" data-toggle="autoAudio" aria-label="音声の自動再生"></button></div>
+ <div class="setting-row"><span><b>例文を表示する</b><br><small class="muted">解答画面に例文と訳を表示する</small></span><button class="switch ${prefs.showExamples?"on":""}" data-toggle="showExamples" aria-label="例文を表示する"></button></div>
+ <div class="setting-row"><span><b>発音記号を表示する</b><br><small class="muted">単語カードの表面にIPAを表示する</small></span><button class="switch ${prefs.showIPA?"on":""}" data-toggle="showIPA" aria-label="発音記号を表示する"></button></div>
+ </div>
+ <div class="panel"><h3 style="margin-top:0">学習データの管理</h3><p class="muted small">この端末のブラウザ内に学習記録を保存しています。</p><button class="secondary full" id="showStats">学習記録を見る</button><button class="secondary full" id="resetProgress" style="margin-top:8px;color:var(--pink)">学習記録をリセット</button></div>
+ <div class="panel"><h3 style="margin-top:0">アプリについて</h3><p class="small">Eiken Vocab Master</p><p class="muted small">語法とコロケーションを分け、語源パーツは解答画面だけに表示します。学習記録は端末内に保存されます。</p><button class="secondary full" id="help">使い方・ヘルプ</button></div>`;
+ view.querySelectorAll("[data-themechoice]").forEach(b=>b.onclick=()=>{prefs.theme=b.dataset.themechoice;savePrefs();applyTheme();renderSettings()});
+ view.querySelectorAll("[data-toggle]").forEach(b=>b.onclick=()=>{let k=b.dataset.toggle;prefs[k]=!prefs[k];savePrefs();renderSettings()});
+ $("#showStats").onclick=()=>nav(renderStats);
+ $("#resetProgress").onclick=()=>{if(confirm("この端末の「覚えた／苦手」の記録をすべて消します。よろしいですか？")){progress={};saveProgress();alert("学習記録をリセットしました。");renderSettings()}};
+ $("#help").onclick=()=>nav(renderHelp);
+}
+function renderStats(){setTop("学習記録",true);const known=Object.values(progress).filter(v=>v==="known").length,weak=Object.values(progress).filter(v=>v==="weak").length;view.innerHTML=`<h1>学習記録</h1><div class="panel"><div class="theme-choices"><div class="theme-choice">✓<br><b style="font-size:24px">${known}</b><br><small>覚えた</small></div><div class="theme-choice">!<br><b style="font-size:24px">${weak}</b><br><small>苦手</small></div></div><p class="muted small" style="margin-top:14px">単語データの追加に応じて、記録対象も増えていきます。</p></div>`}
+function renderHelp(){setTop("ヘルプ",true);view.innerHTML=`<h1>使い方</h1><div class="lesson-card"><h3>単語学習</h3><p>ホームの「学ぶ」から級・範囲・学習方法を選びます。カード表面には単語、発音記号、音声、内容項目の件数だけが表示されます。「答えを見る」で意味・語法などを確認してください。</p></div><div class="lesson-card"><h3>苦手・覚えた</h3><p>解答画面の2つのボタンで記録します。苦手復習はその時点で苦手になっている単語だけを読み込みます。「覚えた」に変えた単語は、次の苦手復習には出ません。</p></div><div class="lesson-card"><h3>画面移動</h3><p>各画面上部の戻るボタンでひとつ前の画面へ戻れます。セット終了後は、もう一度・学習方法へ戻る・次の範囲へ（単語が登録されている場合）を選べます。</p></div><div class="lesson-card"><h3>オフライン</h3><p>GitHub PagesなどHTTPSで一度開くと、アプリ本体と単語データはキャッシュされます。音声は端末の読み上げ機能を使うため、オフライン再生は端末の音声エンジンに依存します。</p></div>`}
+function init(){renderHome();if("serviceWorker"in navigator&&location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+init();
 </script>
 </body></html>

@@ -1,9 +1,10 @@
 {
-  "name": "Eiken Vocab",
+  "name": "Eiken Vocab Master",
   "short_name": "Eiken Vocab",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f6fa",
-  "theme_color": "#111827",
+  "background_color": "#080d22",
+  "theme_color": "#080d22",
   "lang": "ja"
 }
